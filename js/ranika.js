@@ -137,6 +137,7 @@
 
   /* ---------- Scroll loop (parallax, progress, heritage, manifesto) ---------- */
   const rail=document.querySelector('.progress-rail');
+  const topbar=document.querySelector('.topbar');
   const heroMedia=document.querySelector('#hero .hero-media');
   const catBgs=[...document.querySelectorAll('.cat-row')];
   const motion = ()=> parseFloat(getComputedStyle(docEl).getPropertyValue('--motion-scale'))||1;
@@ -148,7 +149,10 @@
       const docH=document.body.scrollHeight-vh;
       if(rail) rail.style.width=(Math.min(1,y/docH)*100)+'%';
 
-      // active section dot + topbar
+      // topbar background (reveals from top on scroll)
+      if(topbar) topbar.classList.toggle('is-scrolled', y > 32);
+
+      // active section dot
       let cur=0;
       sections.forEach((s,i)=>{ if(s.offsetTop<=y+vh*0.5) cur=i; });
       dots.forEach((d,i)=>d.setAttribute('aria-current', i===cur?'true':'false'));
