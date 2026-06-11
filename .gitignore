@@ -4,3 +4,6 @@ desktop.ini
 *.log
 .env
 .env.*
+
+node_modules/
+_template.html

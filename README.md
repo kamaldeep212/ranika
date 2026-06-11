@@ -19,8 +19,10 @@ python3 -m http.server 8000
 4. Your site goes live at `https://<user>.github.io/ranika/`.
 
 ## Files
-- `index.html` — the experience (markup for all chapters)
-- `css/ranika.css` — design system: palette, type, layout, motion
+- `index.html` — the live site (markup + styles; uses `assets/brand/` photography from the brand portfolio PDF)
+- `index.bundled.html` — original single-file offline bundle (backup)
+- `scripts/build-index.js` — rebuilds `index.html` image paths from `index.bundled.html` + brand assets
+- `css/ranika.css` — design system reference (styles are inlined in `index.html`)
 - `js/ranika.js` — scroll engine (parallax, reveals, heritage journey, counters, constellation)
 - `js/tweaks-mount.jsx` + `tweaks-panel.jsx` — in-page Tweaks panel (headline font, motion, hero copy, tones)
 - `assets/` — logos + photography
